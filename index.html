@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى حبيبتي الغالية | هدية من أحمد</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Amiri for elegant Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        burgundy: '#3a0ca3',
+                        midnight: '#0f0718',
+                        deepWine: '#2b0920',
+                        roseGold: '#f3b0c3',
+                        softGold: '#e5b89b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth scrolling and base dreamy dark background */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: radial-gradient(circle at top center, #2d0c24 0%, #160721 45%, #090410 100%);
+            color: #fdf2f8;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Floating particles / stars canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism cards */
+        .glass-card {
+            background: rgba(35, 12, 38, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(243, 176, 195, 0.2);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* Glowing animated heart */
+        .heart-glow {
+            animation: heartbeat 1.8s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px rgba(244, 63, 94, 0.7));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.12); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.18); }
+            70% { transform: scale(1); }
+        }
+
+        /* Gradient text */
+        .text-gradient {
+            background: linear-gradient(135deg, #ffe4e6 0%, #f472b6 50%, #e5b89b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 3D Flip Card Styles for "Reasons Why I Love You" */
+        .flip-card {
+            perspective: 1000px;
+            height: 190px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Envelope animation */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            height: 220px;
+            margin: 0 auto;
+            cursor: pointer;
+        }
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #4a1236, #2d0821);
+            border-radius: 16px;
+            border: 1px solid rgba(243, 176, 195, 0.4);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(244, 63, 94, 0.15);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.4s ease;
+        }
+        .envelope-wrapper:hover .envelope-body {
+            transform: translateY(-6px);
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 115px;
+            background: linear-gradient(180deg, #6b1d4f, #4a1236);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 3;
+            border-bottom: 2px solid rgba(243, 176, 195, 0.3);
+        }
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .wax-seal {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fb7185, #be123c);
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.6), inset 0 2px 4px rgba(255,255,255,0.4);
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.5);
+            pointer-events: none;
+        }
+
+        /* Shower hearts animation */
+        .floating-heart {
+            position: fixed;
+            bottom: -30px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: floatUp linear forwards;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.6) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.4) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0718;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6b1d4f;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #be123c;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rose-500/40 selection:text-white">
+
+    <!-- Lock Screen (Password Question) -->
+    <div id="lock-screen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[radial-gradient(circle_at_top,#3b1029,#140712_70%)] transition-opacity duration-700">
+        <div class="glass-card w-full max-w-md rounded-3xl p-8 text-center border border-rose-300/30 shadow-2xl">
+            <div class="text-5xl mb-4 animate-bounce">🔒</div>
+            <h2 class="text-2xl sm:text-3xl font-serif font-bold text-gradient mb-3">
+                رسالة سرية جداً
+            </h2>
+            <p class="text-rose-100/90 text-base sm:text-lg mb-6 leading-relaxed">
+                مين أكتر حد أحمد بيحبه؟
+            </p>
+            
+            <input 
+                id="secret-answer" 
+                type="text" 
+                placeholder="اكتبي الاسم هنا..." 
+                autocomplete="off"
+                class="w-full px-4 py-3.5 rounded-2xl bg-black/40 border border-rose-300/30 text-white text-center text-lg placeholder-rose-200/40 focus:outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-400/30 transition-all mb-4"
+            />
+            
+            <button 
+                onclick="checkSecretAnswer()" 
+                class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-600 via-pink-600 to-purple-700 text-white font-bold text-lg shadow-[0_0_25px_rgba(225,29,72,0.5)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
+            >
+                افتحي المفاجأة ❤️
+            </button>
+            
+            <p id="lock-error" class="min-h-[24px] mt-4 text-sm text-rose-300 font-medium"></p>
+        </div>
+    </div>
+
+    <!-- Floating Stars & Hearts Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Main Container -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pb-12">
+
+        <!-- 1. HERO SECTION -->
+        <header id="hero" class="min-h-screen flex flex-col items-center justify-center text-center py-12">
+            <div class="mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-roseGold text-sm tracking-wide">
+                <i class="fa-solid fa-sparkles text-xs animate-pulse"></i>
+                <span>صُنع بكل حب من أحمد إلى أميرته</span>
+                <i class="fa-solid fa-sparkles text-xs animate-pulse"></i>
+            </div>
+
+            <!-- Glowing Animated Heart -->
+            <div class="my-6 heart-glow">
+                <svg viewBox="0 0 100 90" class="w-28 h-28 sm:w-36 sm:h-36 mx-auto">
+                    <defs>
+                        <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff758f;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#e11d48;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#881337;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M50 85 C50 85 10 58 10 30 C10 15 22 5 35 5 C43 5 48 10 50 16 C52 10 57 5 65 5 C78 5 90 15 90 30 C90 58 50 85 50 85 Z" fill="url(#heartGrad)" />
+                </svg>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl font-extrabold font-serif text-gradient leading-tight mb-4">
+                إلى حبيبتي الغالية
+            </h1>
+
+            <p class="text-lg sm:text-xl text-rose-100/80 max-w-xl leading-relaxed mb-10 font-light">
+                كل تفصيلة صغيرة هنا معمولة عشان ترسم ضحكة على وشك، وتفكرك إنك أجمل حاجة حصلت في حياتي وسبب سعادتي كل يوم.
+            </p>
+
+            <a href="#letter-section" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-rose-600 via-pink-600 to-purple-700 text-white font-bold text-lg shadow-[0_0_30px_rgba(225,29,72,0.5)] hover:shadow-[0_0_45px_rgba(244,63,94,0.8)] transition-all duration-300 hover:scale-105 active:scale-95">
+                <span>افتحي هديتي</span>
+                <i class="fa-solid fa-heart text-rose-200 group-hover:scale-125 transition-transform"></i>
+            </a>
+
+            <div class="mt-14 text-rose-300/50 animate-bounce">
+                <i class="fa-solid fa-chevron-down text-xl"></i>
+            </div>
+        </header>
+
+        <!-- 2. INTERACTIVE LOVE LETTER / ENVELOPE -->
+        <section id="letter-section" class="py-16 sm:py-24 scroll-mt-10">
+            <div class="text-center mb-10">
+                <span class="text-roseGold text-sm font-medium">رسالة من القلب</span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-white mt-2">جواب مخصوص ليكي</h2>
+                <p class="text-rose-200/70 mt-2 text-sm sm:text-base">اضغطي على الظرف عشان تفتحيه وتقري اللي جواه</p>
+            </div>
+
+            <!-- Animated Envelope -->
+            <div id="envelope-btn" class="envelope-wrapper mb-8" onclick="openEnvelope()">
+                <div class="envelope-flap"></div>
+                <div class="wax-seal">
+                    <i class="fa-solid fa-heart text-white text-xl"></i>
+                </div>
+                <div class="envelope-body">
+                    <div class="text-center mt-14 px-4">
+                        <p class="font-serif text-rose-200 text-xl">إلى: نور عيني</p>
+                        <p class="text-xs text-rose-300/70 mt-1">اضغطي لفتح الرسالة</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revealed Letter Card with Typewriter Effect -->
+            <div id="letter-content" class="hidden max-w-2xl mx-auto glass-card rounded-3xl p-6 sm:p-10 border border-rose-300/30 shadow-2xl transform transition-all duration-700 opacity-0 translate-y-6">
+                <div class="flex items-center justify-between border-b border-rose-200/15 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-300">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl text-rose-100">حبيبتي الغالية</h3>
+                            <span class="text-xs text-rose-300/70">من: أحمد</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-heart text-rose-400 text-xl animate-pulse"></i>
+                </div>
+
+                <div id="typewriter-text" class="font-serif text-xl sm:text-2xl leading-loose text-rose-50/95 min-h-[160px] whitespace-pre-line"></div>
+
+                <div class="mt-8 pt-4 border-t border-rose-200/15 flex items-center justify-between text-rose-300/80 text-sm">
+                    <span>دائمًا وأبدًا، بتاعك ❤️</span>
+                    <button onclick="replayLetter()" class="text-xs px-3 py-1.5 rounded-full bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 transition">
+                        <i class="fa-solid fa-rotate-right ml-1"></i> إعادة القراءة
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FUN INTERACTIVE MINI-GAME ("سؤال ليكي") -->
+        <section id="quiz-section" class="py-16 sm:py-24">
+            <div class="glass-card rounded-3xl p-6 sm:p-12 text-center relative overflow-hidden">
+                <div class="inline-block px-4 py-1 rounded-full bg-pink-500/20 text-rose-200 text-xs mb-4">
+                    لعبة صغيرة ليكي 😉
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-gradient mb-3">
+                    سؤال مهم جدًا..
+                </h2>
+                <p class="text-xl sm:text-2xl text-white/95 font-medium mb-10">
+                    بتحبيني قد إيه؟
+                </p>
+
+                <!-- Arena for buttons -->
+                <div id="game-arena" class="relative min-h-[150px] flex flex-col sm:flex-row items-center justify-center gap-5">
+                    <!-- Sweet Button -->
+                    <button id="yes-btn" onclick="celebrateLove()" class="z-10 px-8 py-4 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold text-lg shadow-[0_0_25px_rgba(244,63,94,0.6)] hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                        قد الدنيا وما فيها ❤️
+                    </button>
+
+                    <!-- Runaway Button -->
+                    <button id="runaway-btn" class="px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-rose-100 font-medium text-base transition-all duration-150 cursor-pointer">
+                        شوية صغيرين 😅
+                    </button>
+                </div>
+
+                <!-- Sweet Surprise Message (hidden initially) -->
+                <div id="love-result" class="hidden mt-8 p-6 rounded-2xl bg-rose-500/20 border border-rose-300/40 animate-fade-in">
+                    <p class="text-2xl sm:text-3xl font-serif text-rose-100 mb-2">
+                        وأنا بحبك أكتر من الدنيا دي كلها بكتييير! 🥰
+                    </p>
+                    <p class="text-rose-200/90 text-sm sm:text-base">
+                        إنتي أحلى صدفة وأغلى هدية، وجودك جنبي بيخلي كل يوم أحلى من اللي قبله.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. REASONS WHY I LOVE YOU CARDS -->
+        <section id="reasons-section" class="py-16 sm:py-24">
+            <div class="text-center mb-12">
+                <span class="text-roseGold text-sm font-medium">حاجات بسيطة بس بتفرق معايا</span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-white mt-2">أسباب حبي ليكي</h2>
+                <p class="text-rose-200/70 mt-2 text-sm sm:text-base">اضغطي على كل كارت عشان تقلبيه وتعرفي السبب</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Card 1 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center">
+                            <div class="w-14 h-14 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-300 text-2xl mb-3">
+                                <i class="fa-solid fa-face-smile-beam"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-rose-100">السبب الأول</h3>
+                            <span class="text-xs text-rose-300/60 mt-2">اضغطي هنا</span>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-rose-900/90 to-purple-950/90 border border-rose-300/40 flex flex-col items-center justify-center p-6 text-center shadow-xl">
+                            <i class="fa-solid fa-heart text-rose-400 text-xl mb-3"></i>
+                            <p class="font-serif text-lg leading-relaxed text-rose-50">ضحكتك اللي بتنسّيني تعب اليوم كله في ثانية واحدة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center">
+                            <div class="w-14 h-14 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-300 text-2xl mb-3">
+                                <i class="fa-solid fa-hand-holding-heart"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-rose-100">السبب التاني</h3>
+                            <span class="text-xs text-rose-300/60 mt-2">اضغطي هنا</span>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-rose-900/90 to-purple-950/90 border border-rose-300/40 flex flex-col items-center justify-center p-6 text-center shadow-xl">
+                            <i class="fa-solid fa-heart text-rose-400 text-xl mb-3"></i>
+                            <p class="font-serif text-lg leading-relaxed text-rose-50">قلبك الطيب وحنيتك اللي بتخليني أحس إن الدنيا لسه بخير.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center">
+                            <div class="w-14 h-14 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-300 text-2xl mb-3">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-rose-100">السبب التالت</h3>
+                            <span class="text-xs text-rose-300/60 mt-2">اضغطي هنا</span>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-rose-900/90 to-purple-950/90 border border-rose-300/40 flex flex-col items-center justify-center p-6 text-center shadow-xl">
+                            <i class="fa-solid fa-heart text-rose-400 text-xl mb-3"></i>
+                            <p class="font-serif text-lg leading-relaxed text-rose-50">إنك بتسمعيني وتفهميني حتى من غير ما أتكلم كلمة واحدة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center">
+                            <div class="w-14 h-14 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-300 text-2xl mb-3">
+                                <i class="fa-solid fa-sun"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-rose-100">السبب الرابع</h3>
+                            <span class="text-xs text-rose-300/60 mt-2">اضغطي هنا</span>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-rose-900/90 to-purple-950/90 border border-rose-300/40 flex flex-col items-center justify-center p-6 text-center shadow-xl">
+                            <i class="fa-solid fa-heart text-rose-400 text-xl mb-3"></i>
+                            <p class="font-serif text-lg leading-relaxed text-rose-50">خفة دمك وروحك الحلوة اللي بتخلي أي مكان أنتي فيه ينوّر.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center">
+                            <div class="w-14 h-14 rounded-full bg-rose-400/20 flex items-center justify-center text-rose-200 text-2xl mb-3">
+                                <i class="fa-solid fa-shield-heart"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-rose-100">السبب الخامس</h3>
+                            <span class="text-xs text-rose-300/60 mt-2">اضغطي هنا</span>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-rose-900/90 to-purple-950/90 border border-rose-300/40 flex flex-col items-center justify-center p-6 text-center shadow-xl">
+                            <i class="fa-solid fa-heart text-rose-400 text-xl mb-3"></i>
+                            <p class="font-serif text-lg leading-relaxed text-rose-50">إحساس الأمان والونس اللي مبحسوش غير وأنا معاكي.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card flex flex-col items-center justify-center p-6 text-center">
+                            <div class="w-14 h-14 rounded-full bg-fuchsia-500/20 flex items-center justify-center text-fuchsia-300 text-2xl mb-3">
+                                <i class="fa-solid fa-infinity"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-rose-100">السبب السادس</h3>
+                            <span class="text-xs text-rose-300/60 mt-2">اضغطي هنا</span>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-rose-900/90 to-purple-950/90 border border-rose-300/40 flex flex-col items-center justify-center p-6 text-center shadow-xl">
+                            <i class="fa-solid fa-heart text-rose-400 text-xl mb-3"></i>
+                            <p class="font-serif text-lg leading-relaxed text-rose-50">عشان إنتي ببساطة إنتي.. ومفيش في الدنيا اتنين منك.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PROMISE / COUPON GENERATOR -->
+        <section id="coupons-section" class="py-16 sm:py-24">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 text-center max-w-2xl mx-auto border border-rose-300/30">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-400 text-white text-2xl mb-4 shadow-lg">
+                    <i class="fa-solid fa-ticket"></i>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-white mb-2">كوبونات الحب</h2>
+                <p class="text-rose-200/80 text-sm sm:text-base mb-8">
+                    اختاري حظك النهارده! كل ضغطة هتطلعلك كوبون رومانسي أو وعد من أحمد تقدري تصرفيه في أي وقت.
+                </p>
+
+                <!-- Generated Coupon Display -->
+                <div id="coupon-box" class="relative p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-[#3a0d2e] via-[#4f123e] to-[#2e0c36] border-2 border-dashed border-roseGold/60 mb-8 transition-all duration-300">
+                    <div class="text-xs uppercase tracking-widest text-roseGold/80 mb-2">كوبون خاص لحبيبتي</div>
+                    <h3 id="coupon-title" class="text-2xl sm:text-3xl font-serif font-bold text-white mb-2">اضغطي الزرار تحت 🎁</h3>
+                    <p id="coupon-desc" class="text-rose-200/80 text-sm">مفاجأة حلوة مستنياكي!</p>
+                </div>
+
+                <button onclick="generateCoupon()" class="px-8 py-4 rounded-full bg-gradient-to-r from-amber-400 via-rose-400 to-pink-500 text-midnight font-bold text-lg shadow-[0_0_25px_rgba(251,191,36,0.35)] hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                    <i class="fa-solid fa-wand-magic-sparkles ml-2"></i> طلعلي كوبون جديد
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center pt-10 pb-6 border-t border-rose-200/10 text-rose-200/60 text-sm">
+            <p class="font-serif text-lg text-rose-200/90 mb-1">بحبك النهارده، وبكره، وكل يوم جاي في عمرنا ❤️</p>
+            <p>مهدى بكل حب من أحمد</p>
+        </footer>
+    </div>
+
+    <script>
+        /* ==========================================
+           0. LOCK SCREEN / SECRET QUESTION
+        ========================================== */
+        const secretInput = document.getElementById('secret-answer');
+        const lockScreen = document.getElementById('lock-screen');
+        const lockError = document.getElementById('lock-error');
+
+        // الأسماء المقبولة (تقدر تعدل أو تضيف عليها براحتك)
+        const allowedNames = ['رضوى', 'رضوي', 'radwa', 'انا', 'أنا', 'حبيبتي'];
+
+        function checkSecretAnswer() {
+            const answer = secretInput.value.trim().toLowerCase();
+            if (allowedNames.includes(answer)) {
+                lockError.classList.remove('text-rose-300');
+                lockError.classList.add('text-emerald-300');
+                lockError.textContent = 'إجابة صح جداً! ثواني والمفاجأة تفتح ❤️';
+                
+                // نحتفل بشوية قلوب
+                if (typeof spawnHeartShower === 'function') {
+                    spawnHeartShower(35);
+                }
+
+                lockScreen.style.opacity = '0';index.html
+                setTimeout(() => {
+                    lockScreen.style.display = 'none';
+                }, 700);
+            } else {
+                lockError.classList.remove('text-emerald-300');
+                lockError.classList.add('text-rose-300');
+                lockError.textContent = 'لأ مش صح.. فكري كويس وجربي تاني 😉';
+                secretInput.value = '';
+                secretInput.focus();
+            }
+        }
+
+        if (secretInput) {
+            secretInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') checkSecretAnswer();
+            });
+        }
+
+        /* ==========================================
+           1. FLOATING STARS & HEARTS BACKGROUND
+        ========================================== */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.8;
+                this.speedY = -Math.random() * 0.45 - 0.1;
+                this.speedX = (Math.random() - 0.5) * 0.2;
+                this.opacity = Math.random() * 0.65 + 0.15;
+                this.isHeart = Math.random() > 0.78;
+                this.color = Math.random() > 0.5 ? '#fda4af' : '#f3b0c3';
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y < -15) {
+                    this.y = canvas.height + 15;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                if (this.isHeart) {
+                    ctx.font = `${Math.floor(this.size * 5 + 8)}px serif`;
+                    ctx.fillText('♥', this.x, this.y);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 65; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateBg() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateBg);
+        }
+        animateBg();
+
+        /* ==========================================
+           2. ENVELOPE & TYPEWRITER LOVE LETTER
+        ========================================== */
+        const fullLetter = `يمكن الكلام عمره ما يقدر يوصف إنتي غالية عندي قد إيه، بس حبيت أعملك الحاجة البسيطة دي عشان تبقى دايمًا قدامك وتفكرك بحبي ليكي.
+
+من يوم ما دخلتي حياتي وكل حاجة فيها اتغيرت للأحلى.. صوتك بقى راحتي، وضحكتك بقت أكبر سبب لفرحتي، ووجودك جنبي مخليني دايمًا مطمن وسعيد.
+
+ربنا يخليكي ليا وما يحرمنيش منك أبدًا، ودايمًا نفضل سند لبعض ونتشارك كل الأيام الحلوة سوا. بحبك أوي يا أجمل إنسانة في الدنيا.`;
+
+        let typingTimer = null;
+        let isEnvelopeOpened = false;
+
+        function openEnvelope() {
+            const envelope = document.getElementById('envelope-btn');
+            const letterCard = document.getElementById('letter-content');
+            
+            envelope.classList.add('open');
+            
+            setTimeout(() => {
+                letterCard.classList.remove('hidden');
+                // Small delay for smooth transition
+                setTimeout(() => {
+                    letterCard.classList.remove('opacity-0', 'translate-y-6');
+                    letterCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 60);
+
+                if (!isEnvelopeOpened) {
+                    isEnvelopeOpened = true;
+                    startTypewriter();
+                }
+            }, 450);
+        }
+
+        function startTypewriter() {
+            const target = document.getElementById('typewriter-text');
+            target.textContent = '';
+            clearInterval(typingTimer);
+            let i = 0;
+            typingTimer = setInterval(() => {
+                if (i < fullLetter.length) {
+                    target.textContent += fullLetter.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typingTimer);
+                }
+            }, 35);
+        }
+
+        function replayLetter() {
+            startTypewriter();
+        }
+
+        /* ==========================================
+           3. FUN RUNAWAY BUTTON & HEART SHOWER
+        ========================================== */
+        const runawayBtn = document.getElementById('runaway-btn');
+        const arena = document.getElementById('game-arena');
+
+        function moveRunawayButton() {
+            const arenaRect = arena.getBoundingClientRect();
+            const btnRect = runawayBtn.getBoundingClientRect();
+
+            const maxX = Math.max(20, arenaRect.width - btnRect.width - 10);
+            const maxY = Math.max(20, arenaRect.height - btnRect.height - 10);
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            runawayBtn.style.position = 'absolute';
+            runawayBtn.style.left = `${randomX}px`;
+            runawayBtn.style.top = `${randomY}px`;
+        }
+
+        runawayBtn.addEventListener('mouseenter', moveRunawayButton);
+        runawayBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveRunawayButton();
+        }, { passive: false });
+        runawayBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveRunawayButton();
+        });
+
+        function celebrateLove() {
+            const result = document.getElementById('love-result');
+            result.classList.remove('hidden');
+            spawnHeartShower(45);
+        }
+
+        function spawnHeartShower(count = 35) {
+            const emojis = ['❤️', '💖', '💕', '💗', '🌹', '✨'];
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = `${Math.random() * 100}vw`;
+                heart.style.fontSize = `${Math.random() * 20 + 18}px`;
+                heart.style.animationDuration = `${Math.random() * 2.5 + 2.5}s`;
+                heart.style.animationDelay = `${Math.random() * 0.8}s`;
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 5500);
+            }
+        }
+
+        /* ==========================================
+           4. COUPON / PROMISE GENERATOR
+        ========================================== */
+        const coupons = [
+            {
+                title: "خروجة قهوة مخصوصة ☕",
+                desc: "في المكان اللي بتحبيه وعلى حسابي، وكلام من القلب من غير موبايلات."
+            },
+            {
+                title: "سهرة فيلم سوا 🎬",
+                desc: "إنتي اللي هتختاري الفيلم وأنا عليا الفشار والحلويات وكل اللي نفسك فيه."
+            },
+            {
+                title: "فسحة على ذوقك 🚗",
+                desc: "تختاري أي مكان نفسك تروحيه وننزل نلف براحتنا ونتصور صور حلوة."
+            },
+            {
+                title: "رسالة طويلة تفرحك 💌",
+                desc: "رسالة مكتوبة مخصوص ليكي أحكيلك فيها أد إيه أنا فخور بيكي وبحبك."
+            },
+            {
+                title: "أكلة بتحبيها 🍕",
+                desc: "عزومة على أكتر أكلة نفسك فيها في الوقت اللي تحدديه."
+            },
+            {
+                title: "وعد من غير زعل 🤝",
+                desc: "كوبون صالح للصلح الفوري واعتذار رومانسي مع وردة حلوة."
+            }
+        ];
+
+        let lastCouponIdx = -1;
+
+        function generateCoupon() {
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * coupons.length);
+            } while (idx === lastCouponIdx);
+            lastCouponIdx = idx;
+
+            const box = document.getElementById('coupon-box');
+            const titleEl = document.getElementById('coupon-title');
+            const descEl = document.getElementById('coupon-desc');
+
+            box.style.transform = 'scale(0.95)';
+            box.style.opacity = '0.5';
+
+            setTimeout(() => {
+                titleEl.textContent = coupons[idx].title;
+                descEl.textContent = coupons[idx].desc;
+                box.style.transform = 'scale(1)';
+                box.style.opacity = '1';
+                spawnHeartShower(12);
+            }, 220);
+        }
+    </script>
+</body>
+</html>
